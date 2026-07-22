@@ -43,6 +43,21 @@ go install github.com/thesimpledev/goLocalMermaid@latest
 goLocalMermaid my-diagram.mmd
 ```
 
+`go install` always names the command after the repository. If you would
+rather type something shorter, build it yourself and name the result `gomer`
+(or anything else you like):
+
+```sh
+git clone https://github.com/thesimpledev/goLocalMermaid.git
+cd goLocalMermaid
+go build -o $(go env GOPATH)/bin/gomer .
+gomer my-diagram.mmd
+```
+
+This puts the program in your Go bin directory, which is normally already on
+your PATH. If `gomer` is not found afterwards, add `$(go env GOPATH)/bin` to
+your PATH.
+
 To clone it and try the included example:
 
 ```sh

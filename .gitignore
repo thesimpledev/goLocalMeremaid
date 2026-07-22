@@ -1,7 +1,9 @@
 # Compiled viewer. "go build ." names it after the module, "go build
-# mermaid-preview.go" names it after the file.
+# mermaid-preview.go" names it after the file, and "go build -o gomer ."
+# is the short name from the README.
 goLocalMermaid
 mermaid-preview
+gomer
 *.exe
 
 # Anything exported from the viewer's Export menu. These are pictures of

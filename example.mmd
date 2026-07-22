@@ -1,0 +1,46 @@
+%%{init: {"layout": "elk", "flowchart": {"curve": "linear"}}}%%
+flowchart LR
+    subgraph edge[Edge]
+        BROWSER[Web browser]
+        CDN[CDN<br/>static files, cached 1h]
+        LB[Load balancer<br/>TLS ends here]
+    end
+
+    subgraph app[Application]
+        WEB[Web server<br/>serves the pages]
+        API[API service<br/>REST, token auth]
+        CACHE[(Cache<br/>sessions + hot reads<br/>15 min expiry)]
+        DB[(Main database<br/>users, orders, invoices)]
+    end
+
+    subgraph jobs[Background work]
+        Q[[Job queue<br/>ordered per customer]]
+        DLQ[[Dead letter queue<br/>after 5 failed tries]]
+        WORKER[Worker<br/>invoices and email]
+        MAIL[Mail provider]
+    end
+
+    subgraph store[Storage]
+        FILES[(File storage<br/>uploads and exports)]
+        BACKUP[(Nightly backup<br/>kept 30 days)]
+    end
+
+    BROWSER -->|"page requests"| CDN
+    BROWSER -->|"HTTPS 443"| LB
+    CDN -.->|"miss, fetch from origin"| WEB
+    LB -->|"round robin"| WEB
+    WEB <-->|"internal calls"| API
+
+    API <-->|"read and write"| CACHE
+    API <-->|"queries and updates"| DB
+    API -->|"upload finished"| FILES
+    API -->|"one job per order"| Q
+
+    Q -->|"one job at a time"| WORKER
+    Q -.->|"gave up on this job"| DLQ
+    WORKER -->|"writes results back"| DB
+    WORKER -->|"receipts and reminders"| MAIL
+    WORKER -->|"generated PDFs"| FILES
+
+    DB -.->|"every night at 02:00"| BACKUP
+    FILES -.->|"every night at 02:30"| BACKUP

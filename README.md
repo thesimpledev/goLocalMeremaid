@@ -1,4 +1,4 @@
-# goLocalMeremaid
+# goLocalMermaid
 
 A live preview window for [Mermaid](https://mermaid.js.org) diagrams, meant to
 sit open on one screen while an AI coding assistant edits the diagram file on
@@ -37,12 +37,14 @@ library itself from a CDN, but the text of your diagram is never sent anywhere.
 You need Go 1.16 or newer.
 
 ```sh
-git clone git@github.com:thesimpledev/goLocalMeremaid.git
-cd goLocalMeremaid
-go run mermaid-preview.go my-diagram.mmd
+git clone git@github.com:thesimpledev/goLocalMermaid.git
+cd goLocalMermaid
+go run mermaid-preview.go example.mmd
 ```
 
-Then open `http://localhost:8844` and leave it open.
+Then open `http://localhost:8844` and leave it open. `example.mmd` is included
+so there is something to look at straight away — edit it and watch the picture
+change. Point it at your own file the same way.
 
 ```
 Usage: go run mermaid-preview.go [-port 8844] [file.mmd]

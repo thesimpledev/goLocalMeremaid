@@ -36,23 +36,31 @@ library itself from a CDN, but the text of your diagram is never sent anywhere.
 
 You need Go 1.16 or newer.
 
+To install it and use it anywhere:
+
 ```sh
-git clone git@github.com:thesimpledev/goLocalMermaid.git
+go install github.com/thesimpledev/goLocalMermaid@latest
+goLocalMermaid my-diagram.mmd
+```
+
+To clone it and try the included example:
+
+```sh
+git clone https://github.com/thesimpledev/goLocalMermaid.git
 cd goLocalMermaid
 go run mermaid-preview.go example.mmd
 ```
 
-Then open `http://localhost:8844` and leave it open. `example.mmd` is included
-so there is something to look at straight away — edit it and watch the picture
+Then open `http://localhost:8844` and leave it open. `example.mmd` is there so
+there is something to look at straight away — edit it and watch the picture
 change. Point it at your own file the same way.
 
 ```
-Usage: go run mermaid-preview.go [-port 8844] [file.mmd]
+Usage: goLocalMermaid [-port 8844] [file.mmd]
 ```
 
 With no file named it looks for `diagram.mmd` in the current directory. Use
-`-port` if 8844 is taken. If you would rather have a binary than run from
-source, `go build mermaid-preview.go` gives you one.
+`-port` if 8844 is taken.
 
 ## Working with an assistant
 

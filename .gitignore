@@ -1,4 +1,6 @@
-# Compiled viewer. Built with: go build mermaid-preview.go
+# Compiled viewer. "go build ." names it after the module, "go build
+# mermaid-preview.go" names it after the file.
+goLocalMermaid
 mermaid-preview
 *.exe
 

@@ -1,0 +1,30 @@
+# Compiled viewer. Built with: go build mermaid-preview.go
+mermaid-preview
+*.exe
+
+# Anything exported from the viewer's Export menu. These are pictures of
+# whatever diagram you had open, so they can carry private detail out of the
+# repo without anyone noticing. Commit one deliberately with: git add -f name.png
+*.svg
+*.png
+*.jpg
+*.jpeg
+*.pdf
+
+# goaudit writes this on every run. The capability baseline it also writes,
+# .goaudit-capslock.json, is meant to be committed, so it is not listed here.
+goaudit-report.json
+
+# Go test and coverage output
+*.test
+*.out
+
+# Neovim swap and backup files
+*.swp
+*.swo
+*~
+
+# The working diagram stays local. This repo is public, and diagram.mmd names
+# live hosts, buckets, CloudFront ids and database tables. The file stays on
+# disk and the viewer still opens it; git just never sees it.
+diagram.mmd
